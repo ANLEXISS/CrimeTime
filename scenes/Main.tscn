@@ -1,0 +1,137 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.cs" id="1_main"]
+[ext_resource type="Script" path="res://scripts/GameState.cs" id="2_state"]
+[ext_resource type="Script" path="res://scripts/PlayerController.cs" id="3_player"]
+[ext_resource type="Script" path="res://scripts/Guard.cs" id="4_guard"]
+[ext_resource type="Script" path="res://scripts/SecurityCamera.cs" id="5_camera"]
+[ext_resource type="Script" path="res://scripts/Door.cs" id="6_door"]
+[ext_resource type="Script" path="res://scripts/UsbObjective.cs" id="7_usb"]
+[ext_resource type="Script" path="res://scripts/ExtractionZone.cs" id="8_extract"]
+[ext_resource type="Script" path="res://scripts/HudController.cs" id="9_hud"]
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(30, 0.1, 24)
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(30, 0.1, 24)
+[sub_resource type="BoxMesh" id="WallMesh"]
+size = Vector3(1, 2.8, 1)
+[sub_resource type="BoxShape3D" id="WallShape"]
+size = Vector3(1, 2.8, 1)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="GameState" type="Node" parent="."]
+script = ExtResource("2_state")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("FloorMesh")
+[node name="Collision" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("FloorShape")
+
+[node name="Ruelle" type="Node3D" parent="."]
+[node name="Extraction" type="Area3D" parent="Ruelle"]
+position = Vector3(0, 0.1, 9)
+script = ExtResource("8_extract")
+
+[node name="OfficeWalls" type="Node3D" parent="."]
+[node name="NorthLeft" type="StaticBody3D" parent="OfficeWalls"]
+position = Vector3(-7.75, 1.4, -7)
+[node name="Mesh" type="MeshInstance3D" parent="OfficeWalls/NorthLeft"]
+mesh = SubResource("WallMesh")
+scale = Vector3(2.5, 1, 1)
+[node name="Collision" type="CollisionShape3D" parent="OfficeWalls/NorthLeft"]
+shape = SubResource("WallShape")
+scale = Vector3(2.5, 1, 1)
+[node name="NorthCenter" type="StaticBody3D" parent="OfficeWalls"]
+position = Vector3(0, 1.4, -7)
+[node name="Mesh" type="MeshInstance3D" parent="OfficeWalls/NorthCenter"]
+mesh = SubResource("WallMesh")
+scale = Vector3(9.6, 1, 1)
+[node name="Collision" type="CollisionShape3D" parent="OfficeWalls/NorthCenter"]
+shape = SubResource("WallShape")
+scale = Vector3(9.6, 1, 1)
+[node name="NorthRight" type="StaticBody3D" parent="OfficeWalls"]
+position = Vector3(7.75, 1.4, -7)
+[node name="Mesh" type="MeshInstance3D" parent="OfficeWalls/NorthRight"]
+mesh = SubResource("WallMesh")
+scale = Vector3(2.5, 1, 1)
+[node name="Collision" type="CollisionShape3D" parent="OfficeWalls/NorthRight"]
+shape = SubResource("WallShape")
+scale = Vector3(2.5, 1, 1)
+[node name="West" type="StaticBody3D" parent="OfficeWalls"]
+position = Vector3(-9, 1.4, -1)
+[node name="Mesh" type="MeshInstance3D" parent="OfficeWalls/West"]
+mesh = SubResource("WallMesh")
+scale = Vector3(1, 1, 12)
+[node name="Collision" type="CollisionShape3D" parent="OfficeWalls/West"]
+shape = SubResource("WallShape")
+scale = Vector3(1, 1, 12)
+[node name="East" type="StaticBody3D" parent="OfficeWalls"]
+position = Vector3(9, 1.4, -1)
+[node name="Mesh" type="MeshInstance3D" parent="OfficeWalls/East"]
+mesh = SubResource("WallMesh")
+scale = Vector3(1, 1, 12)
+[node name="Collision" type="CollisionShape3D" parent="OfficeWalls/East"]
+shape = SubResource("WallShape")
+scale = Vector3(1, 1, 12)
+
+[node name="HallPartition" type="StaticBody3D" parent="OfficeWalls"]
+position = Vector3(-1, 1.4, -3)
+[node name="Mesh" type="MeshInstance3D" parent="OfficeWalls/HallPartition"]
+mesh = SubResource("WallMesh")
+scale = Vector3(8, 1, 1)
+[node name="Collision" type="CollisionShape3D" parent="OfficeWalls/HallPartition"]
+shape = SubResource("WallShape")
+scale = Vector3(8, 1, 1)
+[node name="ObjectiveRoomWall" type="StaticBody3D" parent="OfficeWalls"]
+position = Vector3(4, 1.4, 1)
+[node name="Mesh" type="MeshInstance3D" parent="OfficeWalls/ObjectiveRoomWall"]
+mesh = SubResource("WallMesh")
+scale = Vector3(5, 1, 1)
+[node name="Collision" type="CollisionShape3D" parent="OfficeWalls/ObjectiveRoomWall"]
+shape = SubResource("WallShape")
+scale = Vector3(5, 1, 1)
+
+[node name="DiscreteEntrance" type="Area3D" parent="."]
+position = Vector3(-6, 1.2, -7)
+script = ExtResource("6_door")
+[node name="ExposedEntrance" type="Area3D" parent="."]
+position = Vector3(6, 1.2, -7)
+script = ExtResource("6_door")
+HighRiskEntrance = true
+
+[node name="Guard" type="CharacterBody3D" parent="."]
+position = Vector3(-3, 0.9, -4)
+script = ExtResource("4_guard")
+
+[node name="Scout" type="CharacterBody3D" parent="."]
+position = Vector3(-2, 0.9, 9)
+script = ExtResource("3_player")
+CharacterName = "Éclaireur"
+
+[node name="Technician" type="CharacterBody3D" parent="."]
+position = Vector3(2, 0.9, 9)
+script = ExtResource("3_player")
+CharacterName = "Technicien"
+IsTechnician = true
+
+[node name="Usb" type="Area3D" parent="."]
+position = Vector3(6, 0.4, 3)
+script = ExtResource("7_usb")
+
+[node name="SecurityCamera" type="Node3D" parent="."]
+position = Vector3(-5, 2.6, -2)
+script = ExtResource("5_camera")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 25, 4)
+rotation_degrees = Vector3(90, 0, 0)
+projection = 1
+size = 28.0
+current = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("9_hud")

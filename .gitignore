@@ -1,0 +1,14 @@
+# Godot editor and imported/generated project data
+.godot/
+
+# .NET build outputs and intermediate files
+**/bin/
+**/obj/
+
+# Generated simulation traces and endurance-run logs
+logs/
+
+# Local editor/user files
+*.user
+*.suo
+.DS_Store
